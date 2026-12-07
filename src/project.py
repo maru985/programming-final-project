@@ -40,14 +40,14 @@ while running:
             running = False
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_SPACE and y_change == 0:
-                y_change = 18
+                y_change = 15
 
     if y_change > 0 or player_y < 200:
         player_y -= y_change
         y_change -= gravity
     if player_y > 200:
         player_y = 200
-    if player == 200 and y_change < 0:
+    if player_y == 200 and y_change < 0:
         y_change = 0
 
     pygame.display.flip()
