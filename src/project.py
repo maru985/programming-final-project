@@ -31,6 +31,7 @@ max_speed = 10
 obstacle_speed = base_speed
 active = False
 game_over = False
+game_over_timer = 0
 
 
 screen = pygame.display.set_mode([screen_width,screen_height])
@@ -44,6 +45,37 @@ timer = pygame.time.Clock()
 running = True
 while running:
     timer.tick(fps)
+
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+            
+        if event.type == pygame.KEYDOWN and not active and (not game_over or pygame.time.get_ticks() - game_over_timer > 500):
+            if event.key == pygame.K_SPACE:
+                obstacles = [300, 450, 600]
+                player_x = 50
+                player_y = 200
+                x_change = 0
+                y_change = 0
+                score = 0
+                obstacle_speed = base_speed
+                active = True
+                game_over = False
+
+        elif event.type == pygame.KEYDOWN and active:
+            if event.key == pygame.K_SPACE and y_change == 0:
+                y_change = 15
+            if event.key == pygame.K_RIGHT:
+                x_change = 2
+            if event.key == pygame.K_LEFT:
+                x_change = -2
+
+        if event.type == pygame.KEYUP:
+            if event.key == pygame.K_RIGHT:
+                x_change = 0
+            if event.key == pygame.K_LEFT:
+                x_change = 0
+
     screen.fill(background)
 
     if not active and not game_over:
@@ -57,10 +89,12 @@ while running:
         screen.blit(over_text, (170, 30))
         
         final_score_text = font.render(f'Final Score: {score}   |   High Score: {high_score}', True, white, black)
-        screen.blit(final_score_text, (95, 70))
-        
-        restart_text = font.render('Press Spacebar to Play Again', True, yellow, black)
-        screen.blit(restart_text, (110, 110))
+        screen.blit(final_score_text, (105, 70))
+
+        if pygame.time.get_ticks() - game_over_timer > 500:
+            if (pygame.time.get_ticks() // 500) % 2 == 0:
+                restart_text = font.render('Press Spacebar to Play Again', True, yellow, black)
+                screen.blit(restart_text, (110, 110))
 
     if active:
         score_text = font.render(f'Score: {score}', True, white, black)
@@ -74,36 +108,7 @@ while running:
     obstacle0 = pygame.draw.rect(screen, red, [obstacles[0], 200, 20, 20])
     obstacle1 = pygame.draw.rect(screen, orange, [obstacles[1], 200, 20, 20])
     obstacle2 = pygame.draw.rect(screen, yellow, [obstacles[2], 200, 20, 20])
-    
 
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            running = False
-        if event.type == pygame.KEYDOWN and not active:
-            if event.key == pygame.K_SPACE:
-                obstacles = [300, 450, 600]
-                player_x = 50
-                player_y = 200
-                x_change = 0
-                y_change = 0
-                score = 0
-                obstacle_speed = base_speed
-                active = True
-                game_over = False
-
-        if event.type == pygame.KEYDOWN and active:
-            if event.key == pygame.K_SPACE and y_change == 0:
-                y_change = 15
-            if event.key == pygame.K_RIGHT:
-                x_change = 2
-            if event.key == pygame.K_LEFT:
-                x_change = -2
-
-        if event.type == pygame.KEYUP:
-            if event.key == pygame.K_RIGHT:
-                x_change = 0
-            if event.key == pygame.K_LEFT:
-                x_change = 0
 
     if active:
         speed_level = score // 5
@@ -118,24 +123,26 @@ while running:
             if player.colliderect(obstacle0) or player.colliderect(obstacle1) or player.colliderect(obstacle2):
                 active = False
                 game_over = True
+                game_over_timer = pygame.time.get_ticks()
                 if score > high_score:
                     high_score = score
 
-    if 0 <= player_x <= 430:
-        player_x += x_change
-    if player_x < 0:
-        player_x = 0
-    if player_x > 430:
-        player_x = 430
+    if active:
+        if 0 <= player_x <= 430:
+            player_x += x_change
+        if player_x < 0:
+            player_x = 0
+        if player_x > 430:
+            player_x = 430
         
 
-    if y_change > 0 or player_y < 200:
-        player_y -= y_change
-        y_change -= gravity
-    if player_y > 200:
-        player_y = 200
-    if player_y == 200 and y_change < 0:
-        y_change = 0
+        if y_change > 0 or player_y < 200:
+            player_y -= y_change
+            y_change -= gravity
+        if player_y > 200:
+            player_y = 200
+        if player_y == 200 and y_change < 0:
+            y_change = 0
 
     pygame.display.flip()
 pygame.quit()
