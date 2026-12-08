@@ -11,6 +11,7 @@ green = (0, 255, 0)
 red = (255, 0, 0)
 orange = (255, 165, 0)
 yellow = (255, 255, 0)
+cyan = (0, 255, 255)
 
 screen_width = 450
 screen_height = 300
@@ -26,6 +27,8 @@ y_change = 0
 gravity = 1
 
 obstacles = [300, 450, 600]
+collectible_x = 380
+collectible_y = 120
 base_speed = 3
 max_speed = 10
 obstacle_speed = base_speed
@@ -53,6 +56,7 @@ while running:
         if event.type == pygame.KEYDOWN and not active and (not game_over or pygame.time.get_ticks() - game_over_timer > 500):
             if event.key == pygame.K_SPACE:
                 obstacles = [300, 450, 600]
+                collectible_x = 380
                 player_x = 50
                 player_y = 200
                 x_change = 0
@@ -105,6 +109,8 @@ while running:
     floor = pygame.draw.rect(screen, white, [0, 220, screen_width, 5])
     player = pygame.draw.rect(screen, green, [player_x, player_y, 20, 20])
 
+    collectible = pygame.draw.rect(screen, cyan, [collectible_x, collectible_y, 15, 15])
+
     obstacle0 = pygame.draw.rect(screen, red, [obstacles[0], 200, 20, 20])
     obstacle1 = pygame.draw.rect(screen, orange, [obstacles[1], 200, 20, 20])
     obstacle2 = pygame.draw.rect(screen, yellow, [obstacles[2], 200, 20, 20])
@@ -113,13 +119,19 @@ while running:
     if active:
         speed_level = score // 5
         obstacle_speed = min(max_speed, base_speed + (score * 0.2))
+        collectible_x -= obstacle_speed
+
+        if player.colliderect(collectible):
+            score += 1
+            collectible_x = random.randint(470, 650)
+        elif collectible_x < -20:
+            collectible_x = random.randint(470, 650)
 
     for i in range(len(obstacles)):
         if active:
             obstacles[i] -= obstacle_speed
             if obstacles[i] < -20:
                 obstacles[i] = random.randint(470, 570)
-                score += 1
             if player.colliderect(obstacle0) or player.colliderect(obstacle1) or player.colliderect(obstacle2):
                 active = False
                 game_over = True
