@@ -26,4 +26,4 @@ I designed the game to be simple to understand but increasingly challenging as t
 The game uses random positioning for obstacles and collectibles to make each playthrough different. The obstacle speed increases based on the player's score to make it more challenging as it goes.
 
 ## Future Improvements
-Some improvements I would like to make in the future include adding my own artwork for the player, obstacles, background, collectibles, etc. That was my original plan but proved harder than expected. Doing more research and giving myself more time would've allowed me to improve my final product
+Some improvements I would like to make in the future include adding my own artwork for the player, obstacles, background, collectibles, etc. That was my original plan but proved harder than expected. Doing more research and giving myself more time would've allowed me to improve my final product.
