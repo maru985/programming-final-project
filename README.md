@@ -18,6 +18,7 @@ As the player collects cyan-colored items, their score increases. The difficulty
 
 ## Files
 src/project.py: Contains the main game program
+
 requirements.txt: Contains the third-party libraries needed to run the project
 
 ## Design Considerations
