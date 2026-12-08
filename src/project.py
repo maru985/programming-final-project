@@ -18,6 +18,7 @@ screen_height = 300
 
 # variables
 score = 0
+high_score = 0
 player_x = 50
 player_y = 200
 x_change = 0
@@ -25,8 +26,11 @@ y_change = 0
 gravity = 1
 
 obstacles = [300, 450, 600]
-obstacle_speed = 2
-active = True
+base_speed = 3
+max_speed = 10
+obstacle_speed = base_speed
+active = False
+game_over = False
 
 
 screen = pygame.display.set_mode([screen_width,screen_height])
@@ -41,8 +45,29 @@ running = True
 while running:
     timer.tick(fps)
     screen.fill(background)
-    score_text = font.render(f'Score: {score}', True, white, black)
-    screen.blit(score_text, (160, 250))
+
+    if not active and not game_over:
+        instruction_text = font.render(f'Tap Spacebar to Start', True, white, black)
+        screen.blit(instruction_text, (80, 50))
+        instruction_text2 = font.render(f'Spacebar to Jump. Left/Right to Move', True, white, black)
+        screen.blit(instruction_text2, (80, 90))
+
+    if not active and game_over:
+        over_text = font.render('GAME OVER!', True, red, black)
+        screen.blit(over_text, (170, 30))
+        
+        final_score_text = font.render(f'Final Score: {score}   |   High Score: {high_score}', True, white, black)
+        screen.blit(final_score_text, (95, 70))
+        
+        restart_text = font.render('Press Spacebar to Play Again', True, yellow, black)
+        screen.blit(restart_text, (110, 110))
+
+    if active:
+        score_text = font.render(f'Score: {score}', True, white, black)
+        screen.blit(score_text, (190, 250))
+        high_score_text = font.render(f'Best: {high_score}', True, white, black)
+        screen.blit(high_score_text, (190, 265))
+    
     floor = pygame.draw.rect(screen, white, [0, 220, screen_width, 5])
     player = pygame.draw.rect(screen, green, [player_x, player_y, 20, 20])
 
@@ -54,7 +79,19 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
-        if event.type == pygame.KEYDOWN:
+        if event.type == pygame.KEYDOWN and not active:
+            if event.key == pygame.K_SPACE:
+                obstacles = [300, 450, 600]
+                player_x = 50
+                player_y = 200
+                x_change = 0
+                y_change = 0
+                score = 0
+                obstacle_speed = base_speed
+                active = True
+                game_over = False
+
+        if event.type == pygame.KEYDOWN and active:
             if event.key == pygame.K_SPACE and y_change == 0:
                 y_change = 15
             if event.key == pygame.K_RIGHT:
@@ -68,6 +105,10 @@ while running:
             if event.key == pygame.K_LEFT:
                 x_change = 0
 
+    if active:
+        speed_level = score // 5
+        obstacle_speed = min(max_speed, base_speed + (score * 0.2))
+
     for i in range(len(obstacles)):
         if active:
             obstacles[i] -= obstacle_speed
@@ -76,6 +117,9 @@ while running:
                 score += 1
             if player.colliderect(obstacle0) or player.colliderect(obstacle1) or player.colliderect(obstacle2):
                 active = False
+                game_over = True
+                if score > high_score:
+                    high_score = score
 
     if 0 <= player_x <= 430:
         player_x += x_change
