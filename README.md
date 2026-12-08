@@ -6,7 +6,7 @@ Demo Video:
 
 ## GitHub Repository
 
-GitHub Repo: 
+GitHub Repo: https://github.com/maru985/programming-final-project
 
 ## Description
 
