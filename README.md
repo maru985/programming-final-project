@@ -1,12 +1,12 @@
 # Infinite Sidescroller
 
-# Demo
+## Demo
 
 Demo Video:
 
-# GitHub Repository
+## GitHub Repository
 
 GitHub Repo: 
 
-# Description
+## Description
 
