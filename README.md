@@ -1,6 +1,4 @@
-# programming-final-project
-
-## Infinite Sidescroller
+# Infinite Sidescroller
 
 # Demo
 
