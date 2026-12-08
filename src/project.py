@@ -26,6 +26,7 @@ gravity = 1
 
 obstacles = [300, 450, 600]
 obstacle_speed = 2
+active = True
 
 
 screen = pygame.display.set_mode([screen_width,screen_height])
@@ -40,6 +41,8 @@ running = True
 while running:
     timer.tick(fps)
     screen.fill(background)
+    score_text = font.render(f'Score: {score}', True, white, black)
+    screen.blit(score_text, (160, 250))
     floor = pygame.draw.rect(screen, white, [0, 220, screen_width, 5])
     player = pygame.draw.rect(screen, green, [player_x, player_y, 20, 20])
 
@@ -65,6 +68,14 @@ while running:
             if event.key == pygame.K_LEFT:
                 x_change = 0
 
+    for i in range(len(obstacles)):
+        if active:
+            obstacles[i] -= obstacle_speed
+            if obstacles[i] < -20:
+                obstacles[i] = random.randint(470, 570)
+                score += 1
+            if player.colliderect(obstacle0) or player.colliderect(obstacle1) or player.colliderect(obstacle2):
+                active = False
 
     if 0 <= player_x <= 430:
         player_x += x_change
